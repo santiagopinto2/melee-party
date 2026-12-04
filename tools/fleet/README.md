@@ -26,6 +26,7 @@ read-only, at a path arhum gives.
   `/keep` (the fleet's folder that stays on each machine) holds the apt packages, xwin, dxc,
   DXVK and a ccache (the Wine prefix stays in the container: Wine could not start programs from one in `/keep`), so the next job on that machine is faster. Build
   parallelism follows the job's memory (one compiler per GB).
+- `request.json` keeps `"prefer": ["gpu-optiplex"]` and `"gpu_kind": "opengl"`: it needs a GPU and Santi's disc images (`private_files`), which only arhum's PC and the GPU OptiPlex have.
 - `request.json`: the game job, with `COMMIT` (the full hash) to fill in: `fleet-job submit
   request.json`. Its `private_files` mounts Santi's discs read-only at `/private/melee.iso` and
   `/private/mp4.iso` (sent once with `fleet-job private-upload`); nothing under `/private` may
@@ -37,6 +38,7 @@ read-only, at a path arhum gives.
   runs `tools/package_test_build.py` on the fresh build, and the test zip comes back in `fleet-out/package/`
   (the VM only copies it into place; see `docs/agent-testing.md`). With `FLEET_NO_CAPTURE=1` the job is the
   build, the 14 headless games and the zip, and nothing else.
+- `compile.json` pins `"arch": "x86_64"`: `job.sh` downloads x86-only xwin and DXC binaries, and Debian has no `wine64` for arm64, so the Mac VMs can't run it.
 - `compile.json`: the same checkout built and nothing run (`FLEET_BUILD_ONLY=1`), as a CPU-only job
   with `"mem": "3G"` so Amal's PC and both OptiPlexes can take it (the fleet still prefers arhum's
   PC when it is free). Santi's choice (2026-10-09): his PC is the least reliable, so compile checks,
