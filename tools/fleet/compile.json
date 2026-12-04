@@ -6,6 +6,7 @@
   "submodules": true,
   "command": "FLEET_BUILD_ONLY=1 FLEET_JOBS=2 tools/fleet/job.sh",
   "gpu": false,
+  "arch": "x86_64",
   "mem": "3G",
   "time_limit_s": 5400,
   "outputs": [
